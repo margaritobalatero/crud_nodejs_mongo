@@ -6,6 +6,7 @@ const port = 3000;
 app.use(express.json());
 app.use(express.static('public'));
 
+
 // Replace with your MongoDB Atlas connection string
 const mongoUri = 'mongodb+srv://junjie:junjie55@junjiecluster.1cawbvg.mongodb.net/?retryWrites=true&w=majority&appName=AtlasApp/chatApp';
 
@@ -16,8 +17,9 @@ mongoose.connect(mongoUri, { useNewUrlParser: true, useUnifiedTopology: true })
 const itemSchema = new mongoose.Schema({
   name: { type: String, required: true },
   description: String,
-  price: Number,
+  unit_price: Number,
   quantity: Number,
+  unit: String,
   imageUrl: String
 });
 
@@ -26,8 +28,8 @@ const Item = mongoose.model('Item', itemSchema);
 // Create
 app.post('/api/items', async (req, res) => {
   try {
-    const { name, description, price, quantity, imageUrl } = req.body;
-    const item = new Item({ name, description, price, quantity, imageUrl });
+    const { name, description, unit_price, quantity, unit, imageUrl } = req.body;
+    const item = new Item({ name, description, unit_price, quantity, unit, imageUrl });
     await item.save();
     res.status(201).json(item);
   } catch (err) {
@@ -37,8 +39,12 @@ app.post('/api/items', async (req, res) => {
 
 // Read all
 app.get('/api/items', async (req, res) => {
-  const items = await Item.find();
-  res.json(items);
+  try {
+    const items = await Item.find();
+    res.json(items);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Read one
@@ -55,10 +61,10 @@ app.get('/api/items/:id', async (req, res) => {
 // Update
 app.put('/api/items/:id', async (req, res) => {
   try {
-    const { name, description, price, quantity, imageUrl } = req.body;
+    const { name, description, unit_price, quantity, unit, imageUrl } = req.body;
     const item = await Item.findByIdAndUpdate(
       req.params.id,
-      { name, description, price, quantity, imageUrl },
+      { name, description, unit_price, quantity, unit, imageUrl },
       { new: true, runValidators: true }
     );
     if (!item) return res.status(404).send('Item not found');
