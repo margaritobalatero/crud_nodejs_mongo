@@ -5,6 +5,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const session = require('express-session');
+const MongoStore = require('connect-mongo');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -20,11 +21,23 @@ app.use(express.json());
 app.use(express.static('public'));
 
 // Session configuration
+
+// Trust Vercel's HTTPS proxy
+app.set('trust proxy', 1);
+
+// Persistent MongoDB sessions
 app.use(session({
   name: 'junjie.sid',
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
+
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGO_URI,
+    collectionName: 'sessions',
+    ttl: 8 * 60 * 60
+  }),
+
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
@@ -32,6 +45,7 @@ app.use(session({
     maxAge: 8 * 60 * 60 * 1000
   }
 }));
+
 
 // ===============================
 // MONGODB SCHEMAS
