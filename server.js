@@ -411,34 +411,24 @@ app.delete('/api/items/:id', requireAdmin, async (req, res) => {
   }
 });
 
+
 // ===============================
-// START SERVER
+// EXPORT EXPRESS APP FOR VERCEL
 // ===============================
-
-async function startServer() {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
-
-    console.log('MongoDB connected successfully');
-    console.log('Database:', mongoose.connection.name);
-    console.log('Total items:', await Item.countDocuments());
-
-    app.listen(port, () => {
-      console.log(`Server running at http://localhost:${port}`);
-    });
-
-  } catch (err) {
-    console.error('Startup error:', err);
-    process.exit(1);
-  }
-}
 
 module.exports = app;
 
+// ===============================
+// LOCAL SERVER ONLY
+// ===============================
+
 if (!process.env.VERCEL) {
   connectDB()
-    .then(() => {
+    .then(async () => {
       console.log('MongoDB connected successfully');
+      console.log('Database:', mongoose.connection.name);
+      console.log('Total items:', await Item.countDocuments());
+
       app.listen(port, () => {
         console.log(`Server running at http://localhost:${port}`);
       });
@@ -448,5 +438,3 @@ if (!process.env.VERCEL) {
       process.exit(1);
     });
 }
-
-startServer();
