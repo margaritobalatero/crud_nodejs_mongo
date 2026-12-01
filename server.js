@@ -48,6 +48,44 @@ app.use(session({
 
 
 // ===============================
+// MONGODB CONNECTION FOR VERCEL
+// ===============================
+
+let mongoConnectionPromise;
+
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+
+  if (!mongoConnectionPromise) {
+    mongoConnectionPromise = mongoose.connect(process.env.MONGO_URI)
+      .catch(err => {
+        mongoConnectionPromise = null;
+        throw err;
+      });
+  }
+
+  await mongoConnectionPromise;
+}
+
+// Connect to MongoDB before processing any API request
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+    res.status(500).json({
+      error: 'Database connection failed',
+      details: err.message
+    });
+  }
+});
+
+
+
+// ===============================
 // MONGODB SCHEMAS
 // ===============================
 
@@ -393,6 +431,22 @@ async function startServer() {
     console.error('Startup error:', err);
     process.exit(1);
   }
+}
+
+module.exports = app;
+
+if (!process.env.VERCEL) {
+  connectDB()
+    .then(() => {
+      console.log('MongoDB connected successfully');
+      app.listen(port, () => {
+        console.log(`Server running at http://localhost:${port}`);
+      });
+    })
+    .catch(err => {
+      console.error('Startup error:', err);
+      process.exit(1);
+    });
 }
 
 startServer();
