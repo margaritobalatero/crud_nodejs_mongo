@@ -5,7 +5,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const MongoStore = require('connect-mongo').MongoStore;
+
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -438,9 +439,9 @@ if (!process.env.VERCEL) {
       console.log('Database:', mongoose.connection.name);
       console.log('Total items:', await Item.countDocuments());
 
-      app.listen(port, () => {
-        console.log(`Server running at http://localhost:${port}`);
-      });
+      app.listen(port, '0.0.0.0', () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
     })
     .catch(err => {
       console.error('Startup error:', err);

@@ -195,6 +195,224 @@
   color: #60a5fa;
   margin-left: 5px;
 }
+
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 576px) {
+
+  /* Navigation */
+  .navbar .container {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .navbar-brand {
+    font-size: 18px;
+  }
+
+  .navbar .container > .d-flex {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+
+  /* Main page */
+  .main-container {
+    width: 100%;
+    padding: 18px 10px;
+  }
+
+  .page-title {
+    font-size: 25px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .glass-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .section-title {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+
+  /* Search */
+  .search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Product table becomes mobile cards */
+  .table-container {
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .table {
+    min-width: 0 !important;
+    width: 100%;
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .table tbody tr {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(15,23,42,.85);
+  }
+
+  .table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 10px;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .table tbody td::before {
+    content: attr(data-label);
+    color: #93c5fd;
+    font-weight: 700;
+    text-align: left;
+    flex: 0 0 35%;
+  }
+
+  .product-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .table tbody td:last-child {
+    flex-wrap: wrap;
+  }
+
+  .table tbody td:last-child button {
+    margin: 3px;
+  }
+
+  /* Forms and buttons */
+  .form-control {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+
+  #addItemCard .btn,
+  #editForm .btn {
+    margin-bottom: 5px;
+  }
+
+  /* Login modal */
+  .modal-dialog {
+    margin: 12px;
+  }
+
+  .modal-content {
+    width: 100%;
+  }
+
+  .footer {
+    padding: 18px 10px;
+    font-size: 11px;
+  }
+}
+
+
+/* FULL-SCREEN IMAGE VIEWER */
+
+.image-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.96);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.image-viewer.active {
+  display: flex;
+}
+
+.image-viewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.image-viewer-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: white;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 100000;
+}
+
+.image-viewer-close:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.product-image {
+  cursor: pointer;
+}
+
   </style>
 </head>
 
@@ -365,6 +583,47 @@ let hasAdmin = false;
 
     let sortColumn = '';
 let sortDirection = 1;
+
+
+function openImageViewer(imageUrl) {
+  const viewer = document.getElementById('imageViewer');
+  const image = document.getElementById('fullScreenImage');
+
+  if (!viewer || !image) return;
+
+  image.src = imageUrl;
+  viewer.classList.add('active');
+}
+
+function closeImageViewer() {
+  const viewer = document.getElementById('imageViewer');
+  const image = document.getElementById('fullScreenImage');
+
+  if (!viewer || !image) return;
+
+  viewer.classList.remove('active');
+  image.src = '';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  const viewer = document.getElementById('imageViewer');
+
+  if (!viewer) return;
+
+  viewer.addEventListener('click', function(event) {
+    if (event.target === viewer) {
+      closeImageViewer();
+    }
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeImageViewer();
+    }
+  });
+
+});
 
 
 // ===============================
@@ -547,65 +806,81 @@ function sortItems(column) {
       displayItems(allItems);
     }
 
-    function displayItems(items) {
-      const tbody = document.getElementById('itemsTableBody');
-      tbody.innerHTML = '';
+    
+function displayItems(items) {
+  const tbody = document.getElementById('itemsTableBody');
+  tbody.innerHTML = '';
 
-      items.forEach(item => {
-        const tr = document.createElement('tr');
+  items.forEach(item => {
+    const tr = document.createElement('tr');
 
-        const name = document.createElement('td');
-        name.textContent = item.name || '';
+    const name = document.createElement('td');
+    name.dataset.label = 'Name';
+    name.textContent = item.name || '';
 
-        const description = document.createElement('td');
-        description.textContent = item.description || '';
+    const description = document.createElement('td');
+    description.dataset.label = 'Description';
+    description.textContent = item.description || '';
 
-        const price = document.createElement('td');
-        price.textContent = Number(item.unit_price || 0).toFixed(2);
+    const price = document.createElement('td');
+    price.dataset.label = 'Unit Price';
+    price.textContent = '₱' + Number(item.unit_price || 0).toFixed(2);
 
-        const quantity = document.createElement('td');
-        quantity.textContent = item.quantity ?? 0;
+    const quantity = document.createElement('td');
+    quantity.dataset.label = 'Quantity';
+    quantity.textContent = item.quantity ?? 0;
 
-        const unit = document.createElement('td');
-        unit.textContent = item.unit || '';
+    const unit = document.createElement('td');
+    unit.dataset.label = 'Unit';
+    unit.textContent = item.unit || '';
 
-        const imageCell = document.createElement('td');
+    const imageCell = document.createElement('td');
+    imageCell.dataset.label = 'Image';
 
-        if (item.imageUrl) {
-          const img = document.createElement('img');
-          img.src = item.imageUrl;
-          img.alt = item.name || 'Product';
-          img.className = 'product-image';
-          imageCell.appendChild(img);
-        }
+    if (item.imageUrl) {
+      const img = document.createElement('img');
+      img.src = item.imageUrl;
+      img.alt = item.name || 'Product';
+      img.onclick = () => openImageViewer(item.imageUrl);
+      img.className = 'product-image';
+      imageCell.appendChild(img);
+    } else {
+      imageCell.textContent = 'No image';
+    }
 
-        const actions = document.createElement('td');
+    const actions = document.createElement('td');
+    actions.dataset.label = 'Actions';
 
-        if (isAdmin) {
-  const editButton = document.createElement('button');
-  editButton.textContent = 'Edit';
-  editButton.className = 'btn btn-sm btn-success me-1';
-  editButton.onclick = () => showEditForm(item);
+    if (isAdmin) {
+      const editButton = document.createElement('button');
+      editButton.textContent = 'Edit';
+      editButton.className = 'btn btn-sm btn-success me-1';
+      editButton.onclick = () => showEditForm(item);
 
-  const deleteButton = document.createElement('button');
-  deleteButton.textContent = 'Delete';
-  deleteButton.className = 'btn btn-sm btn-danger';
-  deleteButton.onclick = () => deleteItem(item._id);
+      const deleteButton = document.createElement('button');
+      deleteButton.textContent = 'Delete';
+      deleteButton.className = 'btn btn-sm btn-danger';
+      deleteButton.onclick = () => deleteItem(item._id);
 
+      actions.append(editButton, deleteButton);
+    } else {
+      actions.textContent = 'View only';
+    }
 
-        actions.append(editButton, deleteButton);
-        } else {
-  actions.textContent = 'View only';
+    tr.append(
+      name,
+      description,
+      price,
+      quantity,
+      unit,
+      imageCell,
+      actions
+    );
+
+    tbody.appendChild(tr);
+  });
 }
 
-        tr.append(
-          name, description, price, quantity,
-          unit, imageCell, actions
-        );
-
-        tbody.appendChild(tr);
-      });
-    }
 
     function filterItems() {
       const query = document.getElementById('searchInput').value.toLowerCase();
@@ -781,6 +1056,19 @@ function sortItems(column) {
     </div>
   </div>
 </div>
+
+
+<!-- FULL-SCREEN IMAGE VIEWER -->
+<div id="imageViewer" class="image-viewer">
+  <button
+    class="image-viewer-close"
+    onclick="closeImageViewer()"
+    aria-label="Close image"
+  >&times;</button>
+
+  <img id="fullScreenImage" src="" alt="Full-screen product image">
+</div>
+
 
 </body>
 </html>
