@@ -17,5 +17,8 @@
     "express": "^5.1.0",
     "express-session": "^1.19.0",
     "mongoose": "^8.15.1"
-  }
+  },
+  "engines": {
+  "node": "22.x"
+}
 }
