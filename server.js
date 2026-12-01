@@ -11,11 +11,20 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 // Check required environment variables
-if (!process.env.MONGO_URI ||
-    !process.env.SESSION_SECRET ||
-    !process.env.ADMIN_SETUP_KEY) {
-  throw new Error('Missing required environment variables in .env');
+const missingVariables = [
+  'MONGO_URI',
+  'SESSION_SECRET',
+  'ADMIN_SETUP_KEY'
+].filter(name => !process.env[name]);
+
+if (missingVariables.length > 0) {
+  console.error('Missing environment variables:', missingVariables);
+  throw new Error(
+    `Missing environment variables: ${missingVariables.join(', ')}`
+  );
 }
+
+console.log('Environment variable check passed.');
 
 app.use(express.json());
 app.use(express.static('public'));
