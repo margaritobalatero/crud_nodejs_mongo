@@ -12,447 +12,8 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      color: #e2e8f0;
-      background:
-        radial-gradient(circle at 15% 10%, #263c65 0, transparent 35%),
-        radial-gradient(circle at 85% 80%, #342052 0, transparent 35%),
-        linear-gradient(135deg, #080d18, #111827, #090e19);
-    }
-
-    .navbar {
-      background: rgba(10, 15, 28, 0.85);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-      backdrop-filter: blur(15px);
-    }
-
-    .brand {
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #60a5fa !important;
-    }
-
-    .main-container {
-      max-width: 1400px;
-      margin: auto;
-      padding: 35px 20px;
-    }
-
-    .page-title {
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .subtitle {
-      color: #94a3b8;
-    }
-
-    .glass-card {
-      background: rgba(255,255,255,.055);
-      border: 1px solid rgba(255,255,255,.10);
-      border-radius: 18px;
-      padding: 25px;
-      box-shadow: 0 15px 40px rgba(0,0,0,.25);
-      backdrop-filter: blur(16px);
-    }
-
-    .section-title {
-      color: #f8fafc;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .form-control {
-      background: rgba(15,23,42,.85);
-      border: 1px solid #334155;
-      color: #fff;
-      border-radius: 10px;
-      padding: 11px 14px;
-    }
-
-    .form-control:focus {
-      background: #172238;
-      color: #fff;
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 .2rem rgba(96,165,250,.15);
-    }
-
-    .form-control::placeholder {
-      color: #94a3b8;
-    }
-
-    input[type="number"] {
-      color-scheme: dark;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg,#2563eb,#3b82f6);
-      border: none;
-      border-radius: 10px;
-      padding: 11px 22px;
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg,#1d4ed8,#2563eb);
-    }
-
-    .btn-success {
-      border-radius: 9px;
-      font-weight: 600;
-    }
-
-    .btn-danger {
-      border-radius: 9px;
-      font-weight: 600;
-    }
-
-    .btn-secondary {
-      border-radius: 9px;
-    }
-
-    .search-box {
-      max-width: 400px;
-    }
-
-    .table-container {
-      overflow-x: auto;
-      border-radius: 12px;
-    }
-
-    .table {
-      color: #e2e8f0;
-      vertical-align: middle;
-      margin-bottom: 0;
-      min-width: 850px;
-    }
-
-    .table thead th {
-      background: #1e293b;
-      color: #93c5fd;
-      border-bottom: 1px solid #475569;
-      padding: 16px;
-      white-space: nowrap;
-    }
-
-    .table tbody td {
-      background: rgba(15,23,42,.75);
-      color: #e2e8f0;
-      border-color: #334155;
-      padding: 14px;
-    }
-
-    .table tbody tr:hover td {
-      background: rgba(51,65,85,.65);
-    }
-
-    .product-image {
-      width: 65px;
-      height: 65px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      cursor: pointer;
-    }
-
-    .edit-card {
-      border: 1px solid rgba(96,165,250,.4);
-      background: rgba(30,41,59,.85);
-    }
-
-    .footer {
-      color: #64748b;
-      text-align: center;
-      padding: 25px;
-      font-size: 13px;
-    }
-
-    /* SORTING */
-
-    .sortable {
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    .sortable:hover {
-      color: #ffffff !important;
-      background: #334155 !important;
-    }
-
-    .sort-icon {
-      color: #60a5fa;
-      margin-left: 5px;
-    }
-
-    /* PAGINATION */
-
-    .pagination-area {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,.10);
-    }
-
-    .pagination-info {
-      color: #94a3b8;
-      font-size: 13px;
-    }
-
-    .pagination-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pagination-buttons button {
-      min-width: 36px;
-      padding: 7px 11px;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      background: #1e293b;
-      color: #cbd5e1;
-      font-size: 13px;
-    }
-
-    .pagination-buttons button:hover:not(:disabled) {
-      background: #334155;
-      color: white;
-    }
-
-    .pagination-buttons button.active {
-      background: #2563eb;
-      border-color: #3b82f6;
-      color: white;
-      font-weight: 700;
-    }
-
-    .pagination-buttons button:disabled {
-      opacity: .35;
-      cursor: not-allowed;
-    }
-
-    /* MOBILE RESPONSIVE */
-
-    html,
-    body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-    img {
-      max-width: 100%;
-    }
-
-    @media (max-width: 576px) {
-
-      .navbar .container {
-        flex-wrap: wrap;
-        gap: 10px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-      }
-
-      .navbar-brand {
-        font-size: 18px;
-      }
-
-      .navbar .container > .d-flex {
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px !important;
-      }
-
-      .main-container {
-        width: 100%;
-        padding: 18px 10px;
-      }
-
-      .page-title {
-        font-size: 25px;
-      }
-
-      .subtitle {
-        font-size: 13px;
-        line-height: 1.5;
-      }
-
-      .glass-card {
-        padding: 14px;
-        border-radius: 14px;
-      }
-
-      .section-title {
-        font-size: 17px;
-        margin-bottom: 14px;
-      }
-
-      .search-box {
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .table-container {
-        overflow: visible;
-        border-radius: 0;
-      }
-
-      .table {
-        min-width: 0 !important;
-        width: 100%;
-        display: block;
-      }
-
-      .table thead {
-        display: none;
-      }
-
-      .table tbody {
-        display: block;
-        width: 100%;
-      }
-
-      .table tbody tr {
-        display: block;
-        width: 100%;
-        margin-bottom: 15px;
-        border: 1px solid #475569;
-        border-radius: 12px;
-        overflow: hidden;
-        background: rgba(15,23,42,.85);
-      }
-
-      .table tbody td {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        width: 100%;
-        padding: 11px 10px;
-        border-bottom: 1px solid #334155;
-        font-size: 13px;
-        overflow-wrap: anywhere;
-        text-align: right;
-      }
-
-      .table tbody td:last-child {
-        border-bottom: none;
-      }
-
-      .table tbody td::before {
-        content: attr(data-label);
-        color: #93c5fd;
-        font-weight: 700;
-        text-align: left;
-        flex: 0 0 35%;
-      }
-
-      .product-image {
-        width: 65px;
-        height: 65px;
-      }
-
-      .table tbody td:last-child {
-        flex-wrap: wrap;
-      }
-
-      .table tbody td:last-child button {
-        margin: 3px;
-      }
-
-      .form-control {
-        width: 100%;
-        font-size: 16px;
-      }
-
-      .btn {
-        max-width: 100%;
-      }
-
-      #addItemCard .btn,
-      #editForm .btn {
-        margin-bottom: 5px;
-      }
-
-      .modal-dialog {
-        margin: 12px;
-      }
-
-      .modal-content {
-        width: 100%;
-      }
-
-      .footer {
-        padding: 18px 10px;
-        font-size: 11px;
-      }
-
-      .pagination-area {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .pagination-buttons {
-        justify-content: center;
-      }
-    }
-
-    /* FULL-SCREEN IMAGE VIEWER */
-
-    .image-viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.96);
-      z-index: 99999;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .image-viewer.active {
-      display: flex;
-    }
-
-    .image-viewer img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .image-viewer-close {
-      position: absolute;
-      top: 15px;
-      right: 20px;
-      color: white;
-      background: rgba(255,255,255,0.15);
-      border: none;
-      border-radius: 50%;
-      width: 45px;
-      height: 45px;
-      font-size: 30px;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 100000;
-    }
-
-    .image-viewer-close:hover {
-      background: rgba(255,255,255,0.3);
-    }
-
-  </style>
+  <link rel="stylesheet" href="/style.css">
+  
 </head>
 
 <body>
@@ -623,39 +184,55 @@
       </div>
     </div>
 
-    <!-- INVENTORY -->
+<!-- INVENTORY -->
 
-    <div class="glass-card">
+<div class="glass-card">
 
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <!-- INVENTORY HEADER -->
 
-        <div>
-         
-<div class="d-flex align-items-center gap-2 flex-wrap">
-  <h5 class="section-title mb-1">
-    Product Inventory
-  </h5>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
-  <span id="totalProductsBadge"
-        class="badge rounded-pill bg-primary">
-    0 Products
-  </span>
-</div>
+    <!-- TITLE -->
 
+    <div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <h5 class="section-title mb-1">Product Inventory</h5>
 
-          <small class="text-secondary">
-            Your registered store items
-          </small>
-        </div>
-
-        <div class="search-box w-100" style="max-width:350px;">
-          <input id="searchInput"
-                 class="form-control"
-                 placeholder="Search items..."
-                 oninput="filterItems()">
-        </div>
-
+        <span id="totalProductsBadge"
+              class="badge rounded-pill bg-primary">
+          0 Products
+        </span>
       </div>
+
+      <small class="text-secondary">
+        Your registered store items
+      </small>
+    </div>
+
+    <!-- PRINT AND SEARCH -->
+
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+
+      <button id="printInventoryBtn"
+              class="btn btn-success"
+              onclick="printInventory()"
+              style="display:none;">
+        🖨 Print Inventory
+      </button>
+
+      <div class="search-box" style="max-width:250px;">
+        <input id="searchInput"
+               class="form-control"
+               placeholder="Search items..."
+               oninput="filterItems()">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- KEEP YOUR PRODUCT TABLE BELOW THIS LINE -->
+
 
       <!-- PRODUCT TABLE -->
 
@@ -789,43 +366,52 @@
     // CHECK LOGIN STATUS
     // ===============================
 
-    async function refreshAuthUI() {
 
-      const res = await fetch('/api/auth/status');
+async function refreshAuthUI() {
 
-      if (!res.ok) {
-        throw new Error('Unable to check login status');
-      }
+  const res = await fetch('/api/auth/status');
 
-      const data = await res.json();
+  if (!res.ok) {
+    throw new Error('Unable to check login status');
+  }
 
-      isAdmin = data.isAdmin;
-      hasAdmin = data.hasAdmin;
+  const data = await res.json();
 
-      document.getElementById('authStatus').textContent =
-        isAdmin ? 'Admin: ' + data.username : 'Visitor Mode';
+  isAdmin = data.isAdmin;
+  hasAdmin = data.hasAdmin;
 
-      document.getElementById('loginBtn').textContent =
-        hasAdmin ? 'Admin Login' : 'Register Junjie';
+  document.getElementById('authStatus').textContent =
+    isAdmin ? 'Admin: ' + data.username : 'Visitor Mode';
 
-      document.getElementById('logoutBtn').style.display =
-        isAdmin ? 'inline-block' : 'none';
+  document.getElementById('loginBtn').textContent =
+    hasAdmin ? 'Admin Login' : 'Register Junjie';
 
-      document.getElementById('loginBtn').style.display =
-        isAdmin ? 'none' : 'inline-block';
+  document.getElementById('logoutBtn').style.display =
+    isAdmin ? 'inline-block' : 'none';
 
-      document.getElementById('addItemCard').style.display =
-        isAdmin ? 'block' : 'none';
+  // PRINT BUTTON
+  const printButton = document.getElementById('printInventoryBtn');
 
-      if (!isAdmin) {
+  if (printButton) {
+    printButton.style.display =
+      isAdmin ? 'inline-block' : 'none';
+  }
 
-        document.getElementById('editForm').style.display = 'none';
-        currentEditId = null;
+  document.getElementById('loginBtn').style.display =
+    isAdmin ? 'none' : 'inline-block';
 
-      }
+  document.getElementById('addItemCard').style.display =
+    isAdmin ? 'block' : 'none';
 
-      displayItems(allItems);
-    }
+  // HIDE EDIT FORM FOR VISITORS
+  if (!isAdmin) {
+    document.getElementById('editForm').style.display = 'none';
+    currentEditId = null;
+  }
+
+  displayItems(allItems);
+}
+
 
     // ===============================
     // OPEN LOGIN / REGISTER MODAL
@@ -1131,6 +717,8 @@
 
       });
 
+
+
       // PAGINATION INFORMATION
 
       const info = document.getElementById('paginationInfo');
@@ -1143,6 +731,119 @@
 
       renderPagination(totalPages);
     }
+
+    // ===============================
+// PRINT INVENTORY
+// ===============================
+
+function printInventory() {
+
+  if (!isAdmin) {
+    alert('Only the administrator can print inventory.');
+    return;
+  }
+
+  if (allItems.length === 0) {
+    alert('No products available to print.');
+    return;
+  }
+
+  const rows = allItems.map(item => `
+    <tr>
+      <td>${escapePrintHTML(item.name || '')}</td>
+      <td>${escapePrintHTML(item.description || '')}</td>
+      <td>₱${Number(item.unit_price || 0).toFixed(2)}</td>
+      <td>${escapePrintHTML(item.quantity ?? 0)}</td>
+      <td>${escapePrintHTML(item.unit || '')}</td>
+    </tr>
+  `).join('');
+
+  const printWindow = window.open('', '_blank');
+
+  if (!printWindow) {
+    alert('Please allow pop-ups to print inventory.');
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Junjie Store - Product Inventory</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 25px;
+          color: #222;
+        }
+        h2 {
+          text-align: center;
+          margin-bottom: 5px;
+        }
+        .date {
+          text-align: center;
+          margin-bottom: 25px;
+          font-size: 13px;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+        th, td {
+          border: 1px solid #999;
+          padding: 9px;
+          text-align: left;
+          font-size: 12px;
+        }
+        th {
+          background: #e5e7eb;
+        }
+        @media print {
+          body { padding: 0; }
+          thead { display: table-header-group; }
+        }
+      </style>
+    </head>
+    <body>
+      <h2>JUNJIE STORE</h2>
+      <div class="date">
+        PRODUCT INVENTORY<br>
+        Printed: ${new Date().toLocaleString()}
+        <br>Total Products: ${allItems.length}
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Unit</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <script>
+        window.onload = function() {
+          window.print();
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+}
+
+function escapePrintHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
 
     // ===============================
     // RENDER PAGINATION BUTTONS
