@@ -155,6 +155,7 @@
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid #475569;
+      cursor: pointer;
     }
 
     .edit-card {
@@ -169,249 +170,287 @@
       font-size: 13px;
     }
 
-    @media(max-width:576px) {
+    /* SORTING */
+
+    .sortable {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .sortable:hover {
+      color: #ffffff !important;
+      background: #334155 !important;
+    }
+
+    .sort-icon {
+      color: #60a5fa;
+      margin-left: 5px;
+    }
+
+    /* PAGINATION */
+
+    .pagination-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+
+    .pagination-info {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pagination-buttons button {
+      min-width: 36px;
+      padding: 7px 11px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .pagination-buttons button:hover:not(:disabled) {
+      background: #334155;
+      color: white;
+    }
+
+    .pagination-buttons button.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: white;
+      font-weight: 700;
+    }
+
+    .pagination-buttons button:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    @media (max-width: 576px) {
+
+      .navbar .container {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .navbar-brand {
+        font-size: 18px;
+      }
+
+      .navbar .container > .d-flex {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px !important;
+      }
+
       .main-container {
-        padding: 20px 12px;
+        width: 100%;
+        padding: 18px 10px;
+      }
+
+      .page-title {
+        font-size: 25px;
+      }
+
+      .subtitle {
+        font-size: 13px;
+        line-height: 1.5;
       }
 
       .glass-card {
-        padding: 17px;
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .section-title {
+        font-size: 17px;
+        margin-bottom: 14px;
+      }
+
+      .search-box {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .table-container {
+        overflow: visible;
+        border-radius: 0;
+      }
+
+      .table {
+        min-width: 0 !important;
+        width: 100%;
+        display: block;
+      }
+
+      .table thead {
+        display: none;
+      }
+
+      .table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .table tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 15px;
+        border: 1px solid #475569;
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(15,23,42,.85);
+      }
+
+      .table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 11px 10px;
+        border-bottom: 1px solid #334155;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        text-align: right;
+      }
+
+      .table tbody td:last-child {
+        border-bottom: none;
+      }
+
+      .table tbody td::before {
+        content: attr(data-label);
+        color: #93c5fd;
+        font-weight: 700;
+        text-align: left;
+        flex: 0 0 35%;
+      }
+
+      .product-image {
+        width: 65px;
+        height: 65px;
+      }
+
+      .table tbody td:last-child {
+        flex-wrap: wrap;
+      }
+
+      .table tbody td:last-child button {
+        margin: 3px;
+      }
+
+      .form-control {
+        width: 100%;
+        font-size: 16px;
+      }
+
+      .btn {
+        max-width: 100%;
+      }
+
+      #addItemCard .btn,
+      #editForm .btn {
+        margin-bottom: 5px;
+      }
+
+      .modal-dialog {
+        margin: 12px;
+      }
+
+      .modal-content {
+        width: 100%;
+      }
+
+      .footer {
+        padding: 18px 10px;
+        font-size: 11px;
+      }
+
+      .pagination-area {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .pagination-buttons {
+        justify-content: center;
       }
     }
 
-    /* Clickable sorting headers */
-.sortable {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
+    /* FULL-SCREEN IMAGE VIEWER */
 
-.sortable:hover {
-  color: #ffffff !important;
-  background: #334155 !important;
-}
+    .image-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.96);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-.sort-icon {
-  color: #60a5fa;
-  margin-left: 5px;
-}
+    .image-viewer.active {
+      display: flex;
+    }
 
+    .image-viewer img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
 
-/* =================================
-   MOBILE RESPONSIVE DESIGN
-================================= */
+    .image-viewer-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: white;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 100000;
+    }
 
-html,
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-img {
-  max-width: 100%;
-}
-
-@media (max-width: 576px) {
-
-  /* Navigation */
-  .navbar .container {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-
-  .navbar-brand {
-    font-size: 18px;
-  }
-
-  .navbar .container > .d-flex {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px !important;
-  }
-
-  /* Main page */
-  .main-container {
-    width: 100%;
-    padding: 18px 10px;
-  }
-
-  .page-title {
-    font-size: 25px;
-  }
-
-  .subtitle {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .glass-card {
-    padding: 14px;
-    border-radius: 14px;
-  }
-
-  .section-title {
-    font-size: 17px;
-    margin-bottom: 14px;
-  }
-
-  /* Search */
-  .search-box {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  /* Product table becomes mobile cards */
-  .table-container {
-    overflow: visible;
-    border-radius: 0;
-  }
-
-  .table {
-    min-width: 0 !important;
-    width: 100%;
-    display: block;
-  }
-
-  .table thead {
-    display: none;
-  }
-
-  .table tbody {
-    display: block;
-    width: 100%;
-  }
-
-  .table tbody tr {
-    display: block;
-    width: 100%;
-    margin-bottom: 15px;
-    border: 1px solid #475569;
-    border-radius: 12px;
-    overflow: hidden;
-    background: rgba(15,23,42,.85);
-  }
-
-  .table tbody td {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    padding: 11px 10px;
-    border-bottom: 1px solid #334155;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-    text-align: right;
-  }
-
-  .table tbody td:last-child {
-    border-bottom: none;
-  }
-
-  .table tbody td::before {
-    content: attr(data-label);
-    color: #93c5fd;
-    font-weight: 700;
-    text-align: left;
-    flex: 0 0 35%;
-  }
-
-  .product-image {
-    width: 65px;
-    height: 65px;
-  }
-
-  .table tbody td:last-child {
-    flex-wrap: wrap;
-  }
-
-  .table tbody td:last-child button {
-    margin: 3px;
-  }
-
-  /* Forms and buttons */
-  .form-control {
-    width: 100%;
-    font-size: 16px;
-  }
-
-  .btn {
-    max-width: 100%;
-  }
-
-  #addItemCard .btn,
-  #editForm .btn {
-    margin-bottom: 5px;
-  }
-
-  /* Login modal */
-  .modal-dialog {
-    margin: 12px;
-  }
-
-  .modal-content {
-    width: 100%;
-  }
-
-  .footer {
-    padding: 18px 10px;
-    font-size: 11px;
-  }
-}
-
-
-/* FULL-SCREEN IMAGE VIEWER */
-
-.image-viewer {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.96);
-  z-index: 99999;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.image-viewer.active {
-  display: flex;
-}
-
-.image-viewer img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.image-viewer-close {
-  position: absolute;
-  top: 15px;
-  right: 20px;
-  color: white;
-  background: rgba(255,255,255,0.15);
-  border: none;
-  border-radius: 50%;
-  width: 45px;
-  height: 45px;
-  font-size: 30px;
-  line-height: 1;
-  cursor: pointer;
-  z-index: 100000;
-}
-
-.image-viewer-close:hover {
-  background: rgba(255,255,255,0.3);
-}
-
-.product-image {
-  cursor: pointer;
-}
+    .image-viewer-close:hover {
+      background: rgba(255,255,255,0.3);
+    }
 
   </style>
 </head>
@@ -419,120 +458,194 @@ img {
 <body>
 
   <!-- NAVBAR -->
+
   <nav class="navbar navbar-expand-lg">
-  <div class="container">
-    <a class="navbar-brand brand" href="#">JUNJIE STORE</a>
+    <div class="container">
 
-    <div class="d-flex align-items-center gap-2">
-      <span id="authStatus" class="text-secondary small">
-        Visitor Mode
-      </span>
+      <a class="navbar-brand brand" href="#">
+        JUNJIE STORE
+      </a>
 
-      <button id="loginBtn"
-              class="btn btn-primary btn-sm"
-              onclick="openAuthModal()">
-        Admin Login
-      </button>
+      <div class="d-flex align-items-center gap-2">
 
-      <button id="logoutBtn"
-              class="btn btn-danger btn-sm"
-              onclick="logoutAdmin()"
-              style="display:none;">
-        Logout
-      </button>
+        <span id="authStatus" class="text-secondary small">
+          Visitor Mode
+        </span>
+
+        <button id="loginBtn"
+                class="btn btn-primary btn-sm"
+                onclick="openAuthModal()">
+          Admin Login
+        </button>
+
+        <button id="logoutBtn"
+                class="btn btn-danger btn-sm"
+                onclick="logoutAdmin()"
+                style="display:none;">
+          Logout
+        </button>
+
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
   <div class="main-container">
 
     <!-- HEADER -->
+
     <div class="mb-4">
       <h1 class="page-title">Store Dashboard</h1>
-      <p class="subtitle">Manage your products, prices, quantities and inventory.</p>
+      <p class="subtitle">
+        Manage your products, prices, quantities and inventory.
+      </p>
     </div>
 
     <!-- ADD ITEM -->
+
     <div id="addItemCard"
-     class="glass-card mb-4"
-     style="display:none;">
+         class="glass-card mb-4"
+         style="display:none;">
+
       <h5 class="section-title">+ Add New Item</h5>
 
       <div class="row g-3">
+
         <div class="col-md-4">
-          <input id="itemName" class="form-control" placeholder="Item Name">
+          <input id="itemName"
+                 class="form-control"
+                 placeholder="Item Name">
         </div>
 
         <div class="col-md-4">
-          <input id="itemDescription" class="form-control" placeholder="Description">
+          <input id="itemDescription"
+                 class="form-control"
+                 placeholder="Description">
         </div>
 
         <div class="col-md-4">
-          <input id="itemUnitPrice" type="number" step="0.01" class="form-control" placeholder="Unit Price (₱)">
+          <input id="itemUnitPrice"
+                 type="number"
+                 step="0.01"
+                 class="form-control"
+                 placeholder="Unit Price (₱)">
         </div>
 
         <div class="col-md-4">
-          <input id="itemQuantity" type="number" class="form-control" placeholder="Quantity">
+          <input id="itemQuantity"
+                 type="number"
+                 class="form-control"
+                 placeholder="Quantity">
         </div>
 
         <div class="col-md-4">
-          <input id="itemUnit" class="form-control" placeholder="Unit (kg, pcs, box)">
+          <input id="itemUnit"
+                 class="form-control"
+                 placeholder="Unit (kg, pcs, box)">
         </div>
 
         <div class="col-md-4">
-          <input id="itemImageUrl" class="form-control" placeholder="Image URL">
+          <input id="itemImageUrl"
+                 class="form-control"
+                 placeholder="Image URL">
         </div>
 
         <div class="col-12">
-          <button onclick="createItem()" class="btn btn-primary">
+          <button onclick="createItem()"
+                  class="btn btn-primary">
             + Add Item
           </button>
         </div>
+
       </div>
     </div>
 
     <!-- EDIT ITEM -->
-    <div id="editForm" class="glass-card edit-card mb-4" style="display:none;">
+
+    <div id="editForm"
+         class="glass-card edit-card mb-4"
+         style="display:none;">
+
       <h5 class="section-title">Edit Item</h5>
 
       <div class="row g-3">
+
         <div class="col-md-4">
-          <input id="editName" class="form-control" placeholder="Name">
+          <input id="editName"
+                 class="form-control"
+                 placeholder="Name">
         </div>
 
         <div class="col-md-4">
-          <input id="editDescription" class="form-control" placeholder="Description">
+          <input id="editDescription"
+                 class="form-control"
+                 placeholder="Description">
         </div>
 
         <div class="col-md-4">
-          <input id="editUnitPrice" type="number" step="0.01" class="form-control" placeholder="Unit Price">
+          <input id="editUnitPrice"
+                 type="number"
+                 step="0.01"
+                 class="form-control"
+                 placeholder="Unit Price">
         </div>
 
         <div class="col-md-4">
-          <input id="editQuantity" type="number" class="form-control" placeholder="Quantity">
+          <input id="editQuantity"
+                 type="number"
+                 class="form-control"
+                 placeholder="Quantity">
         </div>
 
         <div class="col-md-4">
-          <input id="editUnit" class="form-control" placeholder="Unit">
+          <input id="editUnit"
+                 class="form-control"
+                 placeholder="Unit">
         </div>
 
         <div class="col-md-4">
-          <input id="editImageUrl" class="form-control" placeholder="Image URL">
+          <input id="editImageUrl"
+                 class="form-control"
+                 placeholder="Image URL">
         </div>
 
         <div class="col-12">
-          <button onclick="submitEdit()" class="btn btn-success">Save Changes</button>
-          <button onclick="cancelEdit()" class="btn btn-secondary">Cancel</button>
+          <button onclick="submitEdit()"
+                  class="btn btn-success">
+            Save Changes
+          </button>
+
+          <button onclick="cancelEdit()"
+                  class="btn btn-secondary">
+            Cancel
+          </button>
         </div>
+
       </div>
     </div>
 
-    <!-- INVENTORY TABLE -->
+    <!-- INVENTORY -->
+
     <div class="glass-card">
+
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
         <div>
-          <h5 class="section-title mb-1">Product Inventory</h5>
-          <small class="text-secondary">Your registered store items</small>
+         
+<div class="d-flex align-items-center gap-2 flex-wrap">
+  <h5 class="section-title mb-1">
+    Product Inventory
+  </h5>
+
+  <span id="totalProductsBadge"
+        class="badge rounded-pill bg-primary">
+    0 Products
+  </span>
+</div>
+
+
+          <small class="text-secondary">
+            Your registered store items
+          </small>
         </div>
 
         <div class="search-box w-100" style="max-width:350px;">
@@ -541,375 +654,636 @@ img {
                  placeholder="Search items..."
                  oninput="filterItems()">
         </div>
+
       </div>
 
+      <!-- PRODUCT TABLE -->
+
       <div class="table-container">
+
         <table class="table table-hover">
+
           <thead>
             <tr>
-             <th class="sortable" onclick="sortItems('name')">
-  Name <span id="sort-name" class="sort-icon">↕</span>
-</th>
 
-<th class="sortable" onclick="sortItems('description')">
-  Description <span id="sort-description" class="sort-icon">↕</span>
-</th>
+              <th class="sortable" onclick="sortItems('name')">
+                Name
+                <span id="sort-name" class="sort-icon">↕</span>
+              </th>
+
+              <th class="sortable" onclick="sortItems('description')">
+                Description
+                <span id="sort-description" class="sort-icon">↕</span>
+              </th>
+
               <th>Unit Price (₱)</th>
               <th>Quantity</th>
               <th>Unit</th>
               <th>Image</th>
               <th>Actions</th>
+
             </tr>
           </thead>
 
           <tbody id="itemsTableBody">
           </tbody>
+
         </table>
       </div>
+
+      <!-- PAGINATION -->
+
+      <div class="pagination-area">
+
+        <div id="paginationInfo" class="pagination-info">
+          Showing products
+        </div>
+
+        <div id="paginationButtons" class="pagination-buttons">
+        </div>
+
+      </div>
+
     </div>
 
   </div>
+
+  <!-- FOOTER -->
 
   <div class="footer">
     © 2026 Junjie Store | Inventory Management System
   </div>
 
   <script>
-   let allItems = [];
-let currentEditId = null;
 
-let isAdmin = false;
-let hasAdmin = false;
+    // ===============================
+    // GLOBAL VARIABLES
+    // ===============================
+
+    let allItems = [];
+    let currentEditId = null;
+
+    let isAdmin = false;
+    let hasAdmin = false;
 
     let sortColumn = '';
-let sortDirection = 1;
+    let sortDirection = 1;
 
+    // PAGINATION SETTINGS
 
-function openImageViewer(imageUrl) {
-  const viewer = document.getElementById('imageViewer');
-  const image = document.getElementById('fullScreenImage');
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let filteredItems = [];
 
-  if (!viewer || !image) return;
+    // ===============================
+    // IMAGE VIEWER
+    // ===============================
 
-  image.src = imageUrl;
-  viewer.classList.add('active');
-}
+    function openImageViewer(imageUrl) {
 
-function closeImageViewer() {
-  const viewer = document.getElementById('imageViewer');
-  const image = document.getElementById('fullScreenImage');
+      const viewer = document.getElementById('imageViewer');
+      const image = document.getElementById('fullScreenImage');
 
-  if (!viewer || !image) return;
+      if (!viewer || !image) return;
 
-  viewer.classList.remove('active');
-  image.src = '';
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-
-  const viewer = document.getElementById('imageViewer');
-
-  if (!viewer) return;
-
-  viewer.addEventListener('click', function(event) {
-    if (event.target === viewer) {
-      closeImageViewer();
+      image.src = imageUrl;
+      viewer.classList.add('active');
     }
-  });
 
-  document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-      closeImageViewer();
+    function closeImageViewer() {
+
+      const viewer = document.getElementById('imageViewer');
+      const image = document.getElementById('fullScreenImage');
+
+      if (!viewer || !image) return;
+
+      viewer.classList.remove('active');
+      image.src = '';
     }
-  });
 
-});
+    document.addEventListener('DOMContentLoaded', function() {
 
+      const viewer = document.getElementById('imageViewer');
 
-// ===============================
-// CHECK LOGIN STATUS
-// ===============================
+      if (!viewer) return;
 
-async function refreshAuthUI() {
-  const res = await fetch('/api/auth/status');
-  if (!res.ok) throw new Error('Unable to check login status');
+      viewer.addEventListener('click', function(event) {
 
-  const data = await res.json();
+        if (event.target === viewer) {
+          closeImageViewer();
+        }
 
-  isAdmin = data.isAdmin;
-  hasAdmin = data.hasAdmin;
+      });
 
-  document.getElementById('authStatus').textContent =
-    isAdmin ? 'Admin: ' + data.username : 'Visitor Mode';
+      document.addEventListener('keydown', function(event) {
 
-  document.getElementById('loginBtn').textContent =
-    hasAdmin ? 'Admin Login' : 'Register Junjie';
+        if (event.key === 'Escape') {
+          closeImageViewer();
+        }
 
-  document.getElementById('logoutBtn').style.display =
-    isAdmin ? 'inline-block' : 'none';
+      });
 
-  document.getElementById('loginBtn').style.display =
-    isAdmin ? 'none' : 'inline-block';
-
-  document.getElementById('addItemCard').style.display =
-    isAdmin ? 'block' : 'none';
-
-  if (!isAdmin) {
-    document.getElementById('editForm').style.display = 'none';
-    currentEditId = null;
-  }
-
-  displayItems(allItems);
-}
-
-// ===============================
-// OPEN LOGIN / REGISTER MODAL
-// ===============================
-
-function openAuthModal() {
-  document.getElementById('authTitle').textContent =
-    hasAdmin ? 'Junjie Admin Login' : 'Register Junjie';
-
-  document.getElementById('authSubmitBtn').textContent =
-    hasAdmin ? 'Login' : 'Register';
-
-  document.getElementById('setupKeyGroup').style.display =
-    hasAdmin ? 'none' : 'block';
-
-  document.getElementById('authHelp').textContent =
-    hasAdmin
-      ? 'Enter your administrator credentials.'
-      : 'Initial administrator registration. One account only.';
-
-  document.getElementById('authPassword').autocomplete =
-    hasAdmin ? 'current-password' : 'new-password';
-
-  document.getElementById('authModal') &&
-    bootstrap.Modal.getOrCreateInstance(
-      document.getElementById('authModal')
-    ).show();
-}
-
-// ===============================
-// REGISTER / LOGIN
-// ===============================
-
-async function submitAuth(event) {
-  event.preventDefault();
-
-  const username = document.getElementById('authUsername').value.trim();
-  const password = document.getElementById('authPassword').value;
-  const setupKey = document.getElementById('setupKey').value;
-
-  const endpoint = hasAdmin
-    ? '/api/auth/login'
-    : '/api/auth/register';
-
-  const payload = hasAdmin
-    ? { username, password }
-    : { username, password, setupKey };
-
-  const button = document.getElementById('authSubmitBtn');
-  button.disabled = true;
-
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
     });
 
-    const data = await res.json();
+    // ===============================
+    // CHECK LOGIN STATUS
+    // ===============================
 
-    if (!res.ok) {
-      throw new Error(data.error || 'Authentication failed');
-    }
+    async function refreshAuthUI() {
 
-    bootstrap.Modal.getOrCreateInstance(
-      document.getElementById('authModal')
-    ).hide();
+      const res = await fetch('/api/auth/status');
 
-    document.getElementById('authUsername').value = '';
-    document.getElementById('authPassword').value = '';
-    document.getElementById('setupKey').value = '';
+      if (!res.ok) {
+        throw new Error('Unable to check login status');
+      }
 
-    await refreshAuthUI();
-    await fetchItems();
+      const data = await res.json();
 
-    alert(data.message);
+      isAdmin = data.isAdmin;
+      hasAdmin = data.hasAdmin;
 
-  } catch (err) {
-    alert(err.message);
-  } finally {
-    button.disabled = false;
-  }
-}
+      document.getElementById('authStatus').textContent =
+        isAdmin ? 'Admin: ' + data.username : 'Visitor Mode';
 
-// ===============================
-// LOGOUT
-// ===============================
+      document.getElementById('loginBtn').textContent =
+        hasAdmin ? 'Admin Login' : 'Register Junjie';
 
-async function logoutAdmin() {
-  if (!confirm('Are you sure you want to logout?')) return;
+      document.getElementById('logoutBtn').style.display =
+        isAdmin ? 'inline-block' : 'none';
 
-  try {
-    const res = await fetch('/api/auth/logout', {
-      method: 'POST'
-    });
+      document.getElementById('loginBtn').style.display =
+        isAdmin ? 'none' : 'inline-block';
 
-    if (!res.ok) throw new Error('Logout failed');
+      document.getElementById('addItemCard').style.display =
+        isAdmin ? 'block' : 'none';
 
-    await refreshAuthUI();
-    await fetchItems();
+      if (!isAdmin) {
 
-    alert('You are now in visitor mode.');
+        document.getElementById('editForm').style.display = 'none';
+        currentEditId = null;
 
-  } catch (err) {
-    alert(err.message);
-  }
-}
+      }
 
-
-function sortItems(column) {
-
-  if (sortColumn === column) {
-    sortDirection *= -1;
-  } else {
-    sortColumn = column;
-    sortDirection = 1;
-  }
-
-  const sortedItems = [...allItems].sort((a, b) => {
-
-    const valueA = (a[column] || '').toString().toLowerCase();
-    const valueB = (b[column] || '').toString().toLowerCase();
-
-    return valueA.localeCompare(valueB) * sortDirection;
-
-  });
-
-  // Update sorting arrows
-  document.getElementById('sort-name').textContent =
-    sortColumn === 'name' ? (sortDirection === 1 ? '▲' : '▼') : '↕';
-
-  document.getElementById('sort-description').textContent =
-    sortColumn === 'description' ? (sortDirection === 1 ? '▲' : '▼') : '↕';
-
-  displayItems(sortedItems);
-}
-
-    async function fetchItems() {
-      const res = await fetch('/api/items');
-      allItems = await res.json();
       displayItems(allItems);
     }
 
-    
-function displayItems(items) {
-  const tbody = document.getElementById('itemsTableBody');
-  tbody.innerHTML = '';
+    // ===============================
+    // OPEN LOGIN / REGISTER MODAL
+    // ===============================
 
-  items.forEach(item => {
-    const tr = document.createElement('tr');
+    function openAuthModal() {
 
-    const name = document.createElement('td');
-    name.dataset.label = 'Name';
-    name.textContent = item.name || '';
+      document.getElementById('authTitle').textContent =
+        hasAdmin ? 'Junjie Admin Login' : 'Register Junjie';
 
-    const description = document.createElement('td');
-    description.dataset.label = 'Description';
-    description.textContent = item.description || '';
+      document.getElementById('authSubmitBtn').textContent =
+        hasAdmin ? 'Login' : 'Register';
 
-    const price = document.createElement('td');
-    price.dataset.label = 'Unit Price';
-    price.textContent = '₱' + Number(item.unit_price || 0).toFixed(2);
+      document.getElementById('setupKeyGroup').style.display =
+        hasAdmin ? 'none' : 'block';
 
-    const quantity = document.createElement('td');
-    quantity.dataset.label = 'Quantity';
-    quantity.textContent = item.quantity ?? 0;
+      document.getElementById('authHelp').textContent =
+        hasAdmin
+          ? 'Enter your administrator credentials.'
+          : 'Initial administrator registration. One account only.';
 
-    const unit = document.createElement('td');
-    unit.dataset.label = 'Unit';
-    unit.textContent = item.unit || '';
+      document.getElementById('authPassword').autocomplete =
+        hasAdmin ? 'current-password' : 'new-password';
 
-    const imageCell = document.createElement('td');
-    imageCell.dataset.label = 'Image';
-
-    if (item.imageUrl) {
-      const img = document.createElement('img');
-      img.src = item.imageUrl;
-      img.alt = item.name || 'Product';
-      img.onclick = () => openImageViewer(item.imageUrl);
-      img.className = 'product-image';
-      imageCell.appendChild(img);
-    } else {
-      imageCell.textContent = 'No image';
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById('authModal')
+      ).show();
     }
 
-    const actions = document.createElement('td');
-    actions.dataset.label = 'Actions';
+    // ===============================
+    // REGISTER / LOGIN
+    // ===============================
 
-    if (isAdmin) {
-      const editButton = document.createElement('button');
-      editButton.textContent = 'Edit';
-      editButton.className = 'btn btn-sm btn-success me-1';
-      editButton.onclick = () => showEditForm(item);
+    async function submitAuth(event) {
 
-      const deleteButton = document.createElement('button');
-      deleteButton.textContent = 'Delete';
-      deleteButton.className = 'btn btn-sm btn-danger';
-      deleteButton.onclick = () => deleteItem(item._id);
+      event.preventDefault();
 
-      actions.append(editButton, deleteButton);
-    } else {
-      actions.textContent = 'View only';
+      const username =
+        document.getElementById('authUsername').value.trim();
+
+      const password =
+        document.getElementById('authPassword').value;
+
+      const setupKey =
+        document.getElementById('setupKey').value;
+
+      const endpoint = hasAdmin
+        ? '/api/auth/login'
+        : '/api/auth/register';
+
+      const payload = hasAdmin
+        ? { username, password }
+        : { username, password, setupKey };
+
+      const button = document.getElementById('authSubmitBtn');
+
+      button.disabled = true;
+
+      try {
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Authentication failed');
+        }
+
+        bootstrap.Modal.getOrCreateInstance(
+          document.getElementById('authModal')
+        ).hide();
+
+        document.getElementById('authUsername').value = '';
+        document.getElementById('authPassword').value = '';
+        document.getElementById('setupKey').value = '';
+
+        await refreshAuthUI();
+        await fetchItems();
+
+        alert(data.message);
+
+      } catch (err) {
+
+        alert(err.message);
+
+      } finally {
+
+        button.disabled = false;
+
+      }
     }
 
-    tr.append(
-      name,
-      description,
-      price,
-      quantity,
-      unit,
-      imageCell,
-      actions
-    );
+    // ===============================
+    // LOGOUT
+    // ===============================
 
-    tbody.appendChild(tr);
-  });
-}
+    async function logoutAdmin() {
 
+      if (!confirm('Are you sure you want to logout?')) return;
+
+      try {
+
+        const res = await fetch('/api/auth/logout', {
+          method: 'POST'
+        });
+
+        if (!res.ok) {
+          throw new Error('Logout failed');
+        }
+
+        await refreshAuthUI();
+        await fetchItems();
+
+        alert('You are now in visitor mode.');
+
+      } catch (err) {
+
+        alert(err.message);
+
+      }
+    }
+
+    // ===============================
+    // SORT ITEMS
+    // ===============================
+
+    function sortItems(column) {
+
+      if (sortColumn === column) {
+        sortDirection *= -1;
+      } else {
+        sortColumn = column;
+        sortDirection = 1;
+      }
+
+      allItems.sort((a, b) => {
+
+        const valueA = (a[column] || '').toString().toLowerCase();
+        const valueB = (b[column] || '').toString().toLowerCase();
+
+        return valueA.localeCompare(valueB) * sortDirection;
+
+      });
+
+      document.getElementById('sort-name').textContent =
+        sortColumn === 'name'
+          ? (sortDirection === 1 ? '▲' : '▼')
+          : '↕';
+
+      document.getElementById('sort-description').textContent =
+        sortColumn === 'description'
+          ? (sortDirection === 1 ? '▲' : '▼')
+          : '↕';
+
+      filterItems();
+    }
+
+    // ===============================
+    // FETCH ITEMS
+    // ===============================
+
+    async function fetchItems() {
+
+      const res = await fetch('/api/items');
+
+      if (!res.ok) {
+        throw new Error('Unable to load inventory');
+      }
+
+      allItems = await res.json();
+
+      filterItems();
+    }
+
+    // ===============================
+    // DISPLAY ITEMS WITH PAGINATION
+    // ===============================
+
+    function displayItems(items) {
+
+      filteredItems = items;
+
+      const totalItems = filteredItems.length;
+      document.getElementById('totalProductsBadge').textContent =
+  allItems.length + (allItems.length === 1 ? ' Product' : ' Products');
+      const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+      if (totalPages === 0) {
+        currentPage = 1;
+      } else if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+
+      const pageItems = filteredItems.slice(startIndex, endIndex);
+
+      const tbody = document.getElementById('itemsTableBody');
+
+      tbody.innerHTML = '';
+
+      if (pageItems.length === 0) {
+
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+
+        td.colSpan = 7;
+        td.textContent = 'No products found.';
+        td.style.textAlign = 'center';
+
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
+
+      pageItems.forEach(item => {
+
+        const tr = document.createElement('tr');
+
+        const name = document.createElement('td');
+        name.dataset.label = 'Name';
+        name.textContent = item.name || '';
+
+        const description = document.createElement('td');
+        description.dataset.label = 'Description';
+        description.textContent = item.description || '';
+
+        const price = document.createElement('td');
+        price.dataset.label = 'Unit Price';
+        price.textContent =
+          '₱' + Number(item.unit_price || 0).toFixed(2);
+
+        const quantity = document.createElement('td');
+        quantity.dataset.label = 'Quantity';
+        quantity.textContent = item.quantity ?? 0;
+
+        const unit = document.createElement('td');
+        unit.dataset.label = 'Unit';
+        unit.textContent = item.unit || '';
+
+        const imageCell = document.createElement('td');
+        imageCell.dataset.label = 'Image';
+
+        if (item.imageUrl) {
+
+          const img = document.createElement('img');
+
+          img.src = item.imageUrl;
+          img.alt = item.name || 'Product';
+          img.onclick = () => openImageViewer(item.imageUrl);
+          img.className = 'product-image';
+
+          imageCell.appendChild(img);
+
+        } else {
+
+          imageCell.textContent = 'No image';
+
+        }
+
+        const actions = document.createElement('td');
+        actions.dataset.label = 'Actions';
+
+        if (isAdmin) {
+
+          const editButton = document.createElement('button');
+
+          editButton.textContent = 'Edit';
+          editButton.className = 'btn btn-sm btn-success me-1';
+          editButton.onclick = () => showEditForm(item);
+
+          const deleteButton = document.createElement('button');
+
+          deleteButton.textContent = 'Delete';
+          deleteButton.className = 'btn btn-sm btn-danger';
+          deleteButton.onclick = () => deleteItem(item._id);
+
+          actions.append(editButton, deleteButton);
+
+        } else {
+
+          actions.textContent = 'View only';
+
+        }
+
+        tr.append(
+          name,
+          description,
+          price,
+          quantity,
+          unit,
+          imageCell,
+          actions
+        );
+
+        tbody.appendChild(tr);
+
+      });
+
+      // PAGINATION INFORMATION
+
+      const info = document.getElementById('paginationInfo');
+
+      info.textContent = totalItems === 0
+        ? 'No products found'
+        : `Showing ${startIndex + 1}-${endIndex} of ${totalItems} products`;
+
+      // PAGINATION BUTTONS
+
+      renderPagination(totalPages);
+    }
+
+    // ===============================
+    // RENDER PAGINATION BUTTONS
+    // ===============================
+
+    function renderPagination(totalPages) {
+
+      const container =
+        document.getElementById('paginationButtons');
+
+      container.innerHTML = '';
+
+      if (totalPages <= 1) return;
+
+      // PREVIOUS BUTTON
+
+      const previous = document.createElement('button');
+
+      previous.textContent = 'Previous';
+      previous.disabled = currentPage === 1;
+      previous.onclick = () => goToPage(currentPage - 1);
+
+      container.appendChild(previous);
+
+      // NUMBERED PAGE BUTTONS
+
+      for (let page = 1; page <= totalPages; page++) {
+
+        const button = document.createElement('button');
+
+        button.textContent = page;
+
+        if (page === currentPage) {
+
+          button.classList.add('active');
+          button.setAttribute('aria-current', 'page');
+
+        }
+
+        button.onclick = () => goToPage(page);
+
+        container.appendChild(button);
+      }
+
+      // NEXT BUTTON
+
+      const next = document.createElement('button');
+
+      next.textContent = 'Next';
+      next.disabled = currentPage === totalPages;
+      next.onclick = () => goToPage(currentPage + 1);
+
+      container.appendChild(next);
+    }
+
+    // ===============================
+    // CHANGE PAGE
+    // ===============================
+
+    function goToPage(page) {
+
+      const totalPages =
+        Math.ceil(filteredItems.length / itemsPerPage);
+
+      if (page < 1 || page > totalPages) return;
+
+      currentPage = page;
+
+      displayItems(filteredItems);
+
+      document.querySelector('.table-container').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    // ===============================
+    // SEARCH / FILTER ITEMS
+    // ===============================
 
     function filterItems() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
+
+      const query =
+        document.getElementById('searchInput').value.toLowerCase();
 
       const filtered = allItems.filter(item =>
         (item.name || '').toLowerCase().includes(query) ||
         (item.description || '').toLowerCase().includes(query)
       );
 
+      currentPage = 1;
+
       displayItems(filtered);
     }
 
-    async function createItem() {
-      const name = document.getElementById('itemName').value.trim();
-      const description = document.getElementById('itemDescription').value;
-      const unit_price = parseFloat(document.getElementById('itemUnitPrice').value);
-      const quantity = parseInt(document.getElementById('itemQuantity').value);
-      const unit = document.getElementById('itemUnit').value;
-      const imageUrl = document.getElementById('itemImageUrl').value;
+    // ===============================
+    // CREATE ITEM
+    // ===============================
 
-      if (!name) return alert('Enter item name');
+    async function createItem() {
+
+      const name =
+        document.getElementById('itemName').value.trim();
+
+      const description =
+        document.getElementById('itemDescription').value;
+
+      const unit_price =
+        parseFloat(document.getElementById('itemUnitPrice').value);
+
+      const quantity =
+        parseInt(document.getElementById('itemQuantity').value);
+
+      const unit =
+        document.getElementById('itemUnit').value;
+
+      const imageUrl =
+        document.getElementById('itemImageUrl').value;
+
+      if (!name) {
+        return alert('Enter item name');
+      }
 
       const res = await fetch('/api/items', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, description, unit_price, quantity, unit, imageUrl })
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          description,
+          unit_price,
+          quantity,
+          unit,
+          imageUrl
+        })
       });
 
-      if (!res.ok) return alert('Unable to add item');
+      if (!res.ok) {
+        return alert('Unable to add item');
+      }
 
       document.getElementById('itemName').value = '';
       document.getElementById('itemDescription').value = '';
@@ -918,18 +1292,36 @@ function displayItems(items) {
       document.getElementById('itemUnit').value = '';
       document.getElementById('itemImageUrl').value = '';
 
-      fetchItems();
+      currentPage = 1;
+
+      await fetchItems();
     }
 
+    // ===============================
+    // SHOW EDIT FORM
+    // ===============================
+
     function showEditForm(item) {
+
       currentEditId = item._id;
 
-      document.getElementById('editName').value = item.name || '';
-      document.getElementById('editDescription').value = item.description || '';
-      document.getElementById('editUnitPrice').value = item.unit_price ?? '';
-      document.getElementById('editQuantity').value = item.quantity ?? '';
-      document.getElementById('editUnit').value = item.unit || '';
-      document.getElementById('editImageUrl').value = item.imageUrl || '';
+      document.getElementById('editName').value =
+        item.name || '';
+
+      document.getElementById('editDescription').value =
+        item.description || '';
+
+      document.getElementById('editUnitPrice').value =
+        item.unit_price ?? '';
+
+      document.getElementById('editQuantity').value =
+        item.quantity ?? '';
+
+      document.getElementById('editUnit').value =
+        item.unit || '';
+
+      document.getElementById('editImageUrl').value =
+        item.imageUrl || '';
 
       document.getElementById('editForm').style.display = 'block';
 
@@ -938,137 +1330,214 @@ function displayItems(items) {
       });
     }
 
+    // ===============================
+    // CANCEL EDIT
+    // ===============================
+
     function cancelEdit() {
+
       currentEditId = null;
+
       document.getElementById('editForm').style.display = 'none';
     }
 
+    // ===============================
+    // SUBMIT EDIT
+    // ===============================
+
     async function submitEdit() {
+
       if (!currentEditId) return;
 
-      const name = document.getElementById('editName').value.trim();
-      const description = document.getElementById('editDescription').value;
-      const unit_price = parseFloat(document.getElementById('editUnitPrice').value);
-      const quantity = parseInt(document.getElementById('editQuantity').value);
-      const unit = document.getElementById('editUnit').value;
-      const imageUrl = document.getElementById('editImageUrl').value;
+      const name =
+        document.getElementById('editName').value.trim();
 
-      if (!name) return alert('Name is required');
+      const description =
+        document.getElementById('editDescription').value;
+
+      const unit_price =
+        parseFloat(document.getElementById('editUnitPrice').value);
+
+      const quantity =
+        parseInt(document.getElementById('editQuantity').value);
+
+      const unit =
+        document.getElementById('editUnit').value;
+
+      const imageUrl =
+        document.getElementById('editImageUrl').value;
+
+      if (!name) {
+        return alert('Name is required');
+      }
 
       const res = await fetch(`/api/items/${currentEditId}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, description, unit_price, quantity, unit, imageUrl })
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          description,
+          unit_price,
+          quantity,
+          unit,
+          imageUrl
+        })
       });
 
-      if (!res.ok) return alert('Unable to update item');
+      if (!res.ok) {
+        return alert('Unable to update item');
+      }
 
       cancelEdit();
-      fetchItems();
+
+      await fetchItems();
     }
 
+    // ===============================
+    // DELETE ITEM
+    // ===============================
+
     async function deleteItem(id) {
+
       if (!confirm('Delete this item?')) return;
 
       const res = await fetch(`/api/items/${id}`, {
         method: 'DELETE'
       });
 
-      if (!res.ok) return alert('Unable to delete item');
+      if (!res.ok) {
+        return alert('Unable to delete item');
+      }
 
-      fetchItems();
+      await fetchItems();
     }
 
+    // ===============================
+    // START APPLICATION
+    // ===============================
+
     refreshAuthUI()
-  .then(() => fetchItems())
-  .catch(err => console.error('Startup error:', err));
-    
+      .then(() => fetchItems())
+      .catch(err => console.error('Startup error:', err));
+
   </script>
+
+  <!-- BOOTSTRAP JAVASCRIPT -->
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+  <!-- ADMIN LOGIN / REGISTRATION MODAL -->
 
-<!-- ADMIN LOGIN / REGISTRATION MODAL -->
-<div class="modal fade" id="authModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content"
-         style="background:#172238; color:white; border:1px solid #334155;">
+  <div class="modal fade" id="authModal" tabindex="-1">
 
-      <div class="modal-header border-secondary">
-        <h5 class="modal-title" id="authTitle">Admin Login</h5>
-        <button type="button"
-                class="btn-close btn-close-white"
-                data-bs-dismiss="modal"></button>
-      </div>
+    <div class="modal-dialog modal-dialog-centered">
 
-      <form onsubmit="submitAuth(event)">
-        <div class="modal-body">
+      <div class="modal-content"
+           style="background:#172238; color:white; border:1px solid #334155;">
 
-          <div class="mb-3">
-            <label class="form-label">Username</label>
-            <input id="authUsername"
-                   class="form-control"
-                   placeholder="Enter username"
-                   autocomplete="username"
-                   required>
-          </div>
+        <div class="modal-header border-secondary">
 
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input id="authPassword"
-                   type="password"
-                   class="form-control"
-                   placeholder="Enter password"
-                   autocomplete="current-password"
-                   required>
-          </div>
+          <h5 class="modal-title" id="authTitle">
+            Admin Login
+          </h5>
 
-          <div id="setupKeyGroup" class="mb-3" style="display:none;">
-            <label class="form-label">Administrator Setup Key</label>
-            <input id="setupKey"
-                   type="password"
-                   class="form-control"
-                   placeholder="Enter setup key"
-                   autocomplete="off">
-          </div>
-
-          <small id="authHelp" class="text-secondary">
-            Administrator access only.
-          </small>
-
-        </div>
-
-        <div class="modal-footer border-secondary">
           <button type="button"
-                  class="btn btn-secondary"
+                  class="btn-close btn-close-white"
                   data-bs-dismiss="modal">
-            Cancel
           </button>
 
-          <button type="submit"
-                  id="authSubmitBtn"
-                  class="btn btn-primary">
-            Login
-          </button>
         </div>
-      </form>
 
+        <form onsubmit="submitAuth(event)">
+
+          <div class="modal-body">
+
+            <div class="mb-3">
+
+              <label class="form-label">Username</label>
+
+              <input id="authUsername"
+                     class="form-control"
+                     placeholder="Enter username"
+                     autocomplete="username"
+                     required>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label class="form-label">Password</label>
+
+              <input id="authPassword"
+                     type="password"
+                     class="form-control"
+                     placeholder="Enter password"
+                     autocomplete="current-password"
+                     required>
+
+            </div>
+
+            <div id="setupKeyGroup"
+                 class="mb-3"
+                 style="display:none;">
+
+              <label class="form-label">
+                Administrator Setup Key
+              </label>
+
+              <input id="setupKey"
+                     type="password"
+                     class="form-control"
+                     placeholder="Enter setup key"
+                     autocomplete="off">
+
+            </div>
+
+            <small id="authHelp" class="text-secondary">
+              Administrator access only.
+            </small>
+
+          </div>
+
+          <div class="modal-footer border-secondary">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+              Cancel
+            </button>
+
+            <button type="submit"
+                    id="authSubmitBtn"
+                    class="btn btn-primary">
+              Login
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
     </div>
   </div>
-</div>
 
+  <!-- FULL-SCREEN IMAGE VIEWER -->
 
-<!-- FULL-SCREEN IMAGE VIEWER -->
-<div id="imageViewer" class="image-viewer">
-  <button
-    class="image-viewer-close"
-    onclick="closeImageViewer()"
-    aria-label="Close image"
-  >&times;</button>
+  <div id="imageViewer" class="image-viewer">
 
-  <img id="fullScreenImage" src="" alt="Full-screen product image">
-</div>
+    <button class="image-viewer-close"
+            onclick="closeImageViewer()"
+            aria-label="Close image">
+      &times;
+    </button>
 
+    <img id="fullScreenImage"
+         src=""
+         alt="Full-screen product image">
+
+  </div>
 
 </body>
 </html>
