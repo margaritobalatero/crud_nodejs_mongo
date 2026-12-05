@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -74,12 +73,14 @@
         <div class="col-md-4">
           <input id="itemName"
                  class="form-control"
+                  list="nameSuggestions"
                  placeholder="Item Name">
         </div>
 
         <div class="col-md-4">
           <input id="itemDescription"
                  class="form-control"
+                 list="descriptionSuggestions"
                  placeholder="Description">
         </div>
 
@@ -101,6 +102,7 @@
         <div class="col-md-4">
           <input id="itemUnit"
                  class="form-control"
+                  list="unitSuggestions"
                  placeholder="Unit (kg, pcs, box)">
         </div>
 
@@ -133,12 +135,14 @@
         <div class="col-md-4">
           <input id="editName"
                  class="form-control"
+                 list="nameSuggestions"
                  placeholder="Name">
         </div>
 
         <div class="col-md-4">
           <input id="editDescription"
                  class="form-control"
+                 list="descriptionSuggestions"
                  placeholder="Description">
         </div>
 
@@ -222,9 +226,10 @@
 
       <div class="search-box" style="max-width:250px;">
         <input id="searchInput"
-               class="form-control"
-               placeholder="Search items..."
-               oninput="filterItems()">
+       class="form-control"
+       list="searchSuggestions"
+       placeholder="Search items..."
+       oninput="filterItems()">
       </div>
 
     </div>
@@ -284,6 +289,15 @@
     </div>
 
   </div>
+  <!-- AUTOCOMPLETE SUGGESTION LISTS -->
+
+<datalist id="nameSuggestions"></datalist>
+
+<datalist id="descriptionSuggestions"></datalist>
+
+<datalist id="unitSuggestions"></datalist>
+
+<datalist id="searchSuggestions"></datalist>
 
   <!-- FOOTER -->
 
@@ -589,8 +603,80 @@ async function refreshAuthUI() {
 
       allItems = await res.json();
 
-      filterItems();
+updateAutocompleteLists();
+
+filterItems();
     }
+
+    // ===============================
+// AUTOCOMPLETE SUGGESTIONS
+// ===============================
+
+function updateAutocompleteLists() {
+
+  function populateList(listId, values) {
+
+    const datalist = document.getElementById(listId);
+
+    if (!datalist) return;
+
+    datalist.innerHTML = '';
+
+    const uniqueValues = [
+      ...new Map(
+        values
+          .filter(value => value !== null && value !== undefined)
+          .map(value => {
+            const text = String(value).trim();
+
+            return [text.toLowerCase(), text];
+          })
+          .filter(([key]) => key !== '')
+      ).values()
+    ];
+
+    uniqueValues.sort((a, b) =>
+      a.localeCompare(b)
+    );
+
+    uniqueValues.forEach(value => {
+
+      const option = document.createElement('option');
+
+      option.value = value;
+
+      datalist.appendChild(option);
+
+    });
+  }
+
+  // PRODUCT NAMES
+  populateList(
+    'nameSuggestions',
+    allItems.map(item => item.name)
+  );
+
+  // DESCRIPTIONS
+  populateList(
+    'descriptionSuggestions',
+    allItems.map(item => item.description)
+  );
+
+  // UNITS
+  populateList(
+    'unitSuggestions',
+    allItems.map(item => item.unit)
+  );
+
+  // SEARCH SUGGESTIONS
+  populateList(
+    'searchSuggestions',
+    allItems.flatMap(item => [
+      item.name,
+      item.description
+    ])
+  );
+}
 
     // ===============================
     // DISPLAY ITEMS WITH PAGINATION
